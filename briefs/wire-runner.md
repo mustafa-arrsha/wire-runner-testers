@@ -51,6 +51,12 @@ Some things are intentional, so don't report them as bugs:
 6. Accessibility: when `screen.py` ends with an `accessibility check` line, look at those
    controls on the screenshot. Report each kind once: minor, unless it stops a task.
 
+## If the app closes, freezes or shows a red error line
+Right away, before relaunching, save the log and quote the relevant lines (look for
+`FATAL`, `has died`, `Render process`, `Uncaught` or `WireRunner`) in the issue:
+`adb logcat -d -t 2000 -b main,crash,system > results/<persona>/logcat-crash.txt`
+A red line at the bottom of the game screen is an error message from the game: copy its text.
+
 ## Final report
 Write both files with the Write tool (writing through the shell is blocked).
 1. `results/<persona>/report.md`
